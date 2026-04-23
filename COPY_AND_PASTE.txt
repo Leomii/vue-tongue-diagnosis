@@ -1,0 +1,88 @@
+===============================================
+Vue舌诊应用 - 完整代码（复制即用）
+===============================================
+
+使用方法：
+1. 在本地创建文件夹：mkdir vue-tongue-diagnosis && cd vue-tongue-diagnosis
+2. 创建子文件夹：mkdir -p src/{components,stores,router,types,assets}
+3. 按下面内容逐个创建文件（复制粘贴）
+4. 运行：pnpm install && pnpm dev
+
+===============================================
+文件1: package.json
+===============================================
+{
+  "name": "vue-tongue-diagnosis",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "vue": "^3.4.0",
+    "vue-router": "^4.3.0",
+    "pinia": "^2.1.7",
+    "lucide-vue-next": "^0.344.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.0.0",
+    "vite": "^5.1.0",
+    "tailwindcss": "^4.0.0",
+    "autoprefixer": "^10.4.0",
+    "typescript": "^5.0.0",
+    "@types/node": "^20.0.0"
+  }
+}
+
+===============================================
+文件2: vite.config.ts
+===============================================
+import { defineConfig } from 'vite'
+import vue from '@vitejs/plugin-vue'
+import { fileURLToPath, URL } from 'node:url'
+
+export default defineConfig({
+  plugins: [vue()],
+  resolve: {
+    alias: {
+      '@': fileURLToPath(new URL('./src', import.meta.url))
+    }
+  }
+})
+
+===============================================
+文件3: tailwind.config.js  
+===============================================
+export default {
+  content: [
+    "./index.html",
+    "./src/**/*.{vue,js,ts,jsx,tsx}",
+  ],
+  theme: {
+    extend: {},
+  },
+  plugins: [],
+}
+
+===============================================
+文件4: index.html
+===============================================
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <link rel="icon" href="/favicon.ico">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中医舌诊应用</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
+
+===============================================
+查看完整文件列表请滚动到下方...
+===============================================
